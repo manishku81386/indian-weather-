@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather India</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo">🌦️</span><div><h1>Weather India</h1><p class="muted">Live weather across India</p></div></div>
+    <button id="locate">📍 My location</button>
+    <button id="unit" aria-label="Change temperature unit">°C</button>
+    <button id="theme" aria-label="Change theme">🌓</button>
+  </header>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="Search city, village or PIN code…" autocomplete="off" aria-label="Location search">
+    <button id="searchBtn" class="primary">Search</button>
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="filters">
+    <select id="state" aria-label="State"><option value="">Select state / UT</option></select>
+    <select id="district" aria-label="District" disabled><option value="">Select district</option></select>
+    <select id="place" aria-label="Place" disabled><option value="">Select city / place</option></select>
+  </div>
+  <div class="chips" id="favs"></div>
+  <div class="chips" id="recent"></div>
+  <p id="status" role="status"></p>
+
+  <main id="main" hidden>
+    <div class="grid">
+      <section class="card hero">
+        <div class="top">
+          <div><h2 id="city"></h2><p class="muted" id="sub"></p></div>
+          <button id="fav" aria-label="Favourite"></button>
+        </div>
+        <div class="row"><div class="temp" id="temp"></div><div><div class="icon" id="icon"></div><div id="desc"></div></div></div>
+        <p class="muted" id="feels"></p>
+        <p class="tip" id="tip"></p>
+      </section>
+      <section class="card"><div class="stats" id="stats"></div></section>
+    </div>
+    <section class="card" style="margin-bottom:16px">
+      <h2>Next 24 hours</h2>
+      <div class="scroll"><svg id="chart" width="1200" height="170" role="img" aria-label="Temperature graph for the next 24 hours"></svg></div>
+    </section>
+    <div class="grid">
+      <section class="card"><h2>7-day forecast</h2><div id="days"></div></section>
+      <section class="card"><h2>Map <small class="muted">(click anywhere to see its weather)</small></h2><div id="map"></div></section>
+    </div>
+  </main>
+  <footer>
+    <p class="credit">Created by <strong>Manish Kumar</strong></p>
+    <p>Contact: <a href="mailto:manishku81386@gmail.com">manishku81386@gmail.com</a></p>
+    <p class="muted">Weather: Open-Meteo · Location: GeoNames · Map: © OpenStreetMap contributors</p>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
